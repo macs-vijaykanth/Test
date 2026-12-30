@@ -1,0 +1,64 @@
+{
+	"arcgis": {
+		"version": "11.5",
+		"run_as_user": "arcgisservice",
+		"hosts": {
+			"vm-gba-app-hs-001.spatialitics.net": "192.168.42.69",
+			"vm-gba-app-portal-001.spatialitics.net": "192.168.42.68",
+			"vm-gba-wa-001.spatialitics.net": "192.168.42.180",
+			"vm-gba-ds-001.spatialitics.net": "192.168.42.101"
+		},
+		"configure_cloud_settings": false,
+		"cache_authorization_files": true,
+		"portal": {
+			"domain_name": "vm-gba-app-portal-001.spatialitics.net",
+			"hostname": "vm-gba-app-portal-001.spatialitics.net",
+			"hostidentifier": "vm-gba-app-portal-001.spatialitics.net",
+			"preferredidentifier": "vm-gba-app-portal-001.spatialitics.net",
+			"url": "https://vm-gba-app-portal-001.spatialitics.net:7443/arcgis",
+			"private_url": "https://vm-gba-app-portal-001.spatialitics.net:7443/arcgis",
+			"wa_url": "https://vm-gba-wa-001.spatialitics.net/arcportal",
+			"web_context_url": "https://gbateamgis.spatialitics.net/arcportal",
+			"setup_archive": "/home/arcgisservice/arcgis_repo/setups/Portal_for_ArcGIS_Linux_115_195451.tar.gz",
+			"install_dir": "/home/arcgisservice",
+			"data_dir": "/mount/data-disk/arcgisportal",
+			"admin_username": "portaladmin",
+			"admin_password": "GBAProdportal2026",
+			"admin_email": "vijaykanth.vajjiram@cybertech.com",
+			"admin_full_name": "Administrator",
+			"admin_description": "Initial account administrator",
+			"security_question_index": 6,
+			"security_question_answer": "abhiramananda",
+			"log_dir": "/mount/log-disk/arcgisportal/logs",
+			"log_level": "INFO",
+			"enable_debug": false,
+			"content_store_type": "fileStore",
+			"content_store_provider": "FileSystem",
+			"content_store_connection_string": "/mount/data-disk/arcgisportal/content",
+			"authorization_file": "/home/arcgisservice/arcgis_repo/licenses/ArcGIS_Enterprise_Portal_115_596085_20261201.json",
+			"authorization_file_version": "11.5",
+			"user_license_type_id": "creatorUT",
+			"keystore_file": "/home/arcgisservice/arcgis_repo/ssl/wildcard_spatialitics_net27.pfx",
+			"keystore_password": "123456",
+			"install_system_requirements": true,
+			"wa_name": "arcportal",
+			"system_properties": {
+				"privatePortalURL": "https://vm-gba-app-portal-001.spatialitics.net:7443/arcgis",
+				"WebContextURL": "https://gbateamgis.spatialitics.net/arcportal",
+				"enablePrintService": false,
+				"enableRssService": false,
+				"enableKmlService": false
+			}
+		},
+		"webstyles": {
+			"setup_archive": "/home/arcgisservice/arcgis_repo/setups/Portal_for_ArcGIS_Web_Styles_Linux_115_195200.tar.gz"
+		}
+	},
+	"run_list": [
+		"recipe[arcgis-enterprise::system]",
+		"recipe[arcgis-enterprise::hosts]",
+		"recipe[arcgis-enterprise::install_portal]",
+		"recipe[arcgis-enterprise::webstyles]",
+		"recipe[arcgis-enterprise::portal]"
+	]
+}

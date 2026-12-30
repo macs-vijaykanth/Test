@@ -1,0 +1,65 @@
+{
+	"java": {
+		"version": "17.0.13+11",
+		"tarball_path": "/home/arcgisservice/arcgis_repo/setups/OpenJDK17U-jdk_x64_linux_hotspot_17.0.13_11.tar.gz"
+	},
+	"tomcat": {
+		"version": "9.0.97",
+		"tarball_path": "/home/arcgisservice/arcgis_repo/setups/apache-tomcat-9.0.97.tar.gz",
+		"install_path": "/opt/tomcat_arcgis_9.0.97",
+		"keystore_file": "/home/arcgisservice/arcgis_repo/ssl/wildcard_spatialitics_net27.pfx",
+		"keystore_type": "pkcs12",
+		"keystore_password": "123456"
+	},
+	"arcgis": {
+		"version": "11.5",
+		"run_as_user": "arcgisservice",
+		"hosts": {
+			"vm-gba-app-hs-001.spatialitics.net": "192.168.42.69",
+			"vm-gba-app-portal-001.spatialitics.net": "192.168.42.68",
+			"vm-gba-wa-001.spatialitics.net": "192.168.42.180",
+			"vm-gba-ds-001.spatialitics.net": "192.168.42.101"
+		},
+		"configure_cloud_settings": false,
+		"cache_authorization_files": true,
+		"web_server": {
+			"webapp_dir": "/opt/tomcat_arcgis_9.0.97/webapps"
+		},
+		"server": {
+			"domain_name": "vm-gba-app-hs-001.spatialitics.net",
+			"url": "https://vm-gba-app-hs-001.spatialitics.net:6443/arcgis",
+			"private_url": "https://vm-gba-app-hs-001.spatialitics.net:6443/arcgis",
+			"wa_url": "https://vm-gba-wa-001.spatialitics.net/arcserver",
+			"web_context_url": "https://gbateamgis.spatialitics.net/arcserver",
+			"admin_username": "siteadmin",
+			"admin_password": "GBAProdsite2026",
+			"wa_name": "arcserver",
+			"is_hosting": true
+		},
+		"portal": {
+			"domain_name": "vm-gba-app-portal-001.spatialitics.net",
+			"url": "https://vm-gba-app-portal-001.spatialitics.net:7443/arcgis",
+			"private_url": "https://vm-gba-app-portal-001.spatialitics.net:7443/arcgis",
+			"wa_url": "https://vm-gba-wa-001.spatialitics.net/arcportal",
+			"web_context_url": "https://gbateamgis.spatialitics.net/arcportal",
+			"admin_username": "portaladmin",
+			"admin_password": "GBAProdportal2026",
+			"wa_name": "arcportal"
+		},
+		"web_adaptor": {
+			"setup_archive": "/home/arcgisservice/arcgis_repo/setups/ArcGIS_Web_Adaptor_Java_Linux_115_195462.tar.gz",
+			"install_dir": "/home/arcgisservice",
+			"admin_access": true,
+			"reindex_portal_content": false
+		}
+	},
+	"run_list": [
+		"recipe[arcgis-enterprise::system]",
+		"recipe[arcgis-enterprise::hosts]",
+		"recipe[esri-tomcat::openjdk]",
+		"recipe[esri-tomcat]",
+		"recipe[arcgis-enterprise::portal_wa]",
+		"recipe[arcgis-enterprise::server_wa]",
+		"recipe[arcgis-enterprise::federation]"
+	]
+}

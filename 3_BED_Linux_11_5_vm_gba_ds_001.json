@@ -1,0 +1,43 @@
+{
+	"arcgis": {
+		"version": "11.5",
+		"run_as_user": "arcgisservice",
+		"hosts": {
+			"vm-gba-app-hs-001.spatialitics.net": "192.168.42.69",
+			"vm-gba-app-portal-001.spatialitics.net": "192.168.42.68",
+			"vm-gba-wa-001.spatialitics.net": "192.168.42.180",
+			"vm-gba-ds-001.spatialitics.net": "192.168.42.101"
+		},
+		"configure_cloud_settings": false,
+		"cache_authorization_files": true,
+		"server": {
+			"url": "https://vm-gba-app-hs-001.spatialitics.net:6443/arcgis",
+			"admin_username": "siteadmin",
+			"admin_password": "GBAProdsite2026"
+		},
+		"data_store": {
+			"setup_archive": "/home/arcgisservice/arcgis_repo/setups/ArcGIS_DataStore_Linux_115_195461.tar.gz",
+			"install_dir": "/home/arcgisservice",
+			"configure_autostart": true,
+			"data_dir": "/mount/data-disk/arcgisdatastore/data",
+			"hostidentifier": "vm-gba-ds-001.spatialitics.net",
+			"preferredidentifier": "vm-gba-ds-001.spatialitics.net",
+			"install_system_requirements": true,
+			"setup_options": "-f Relational",
+			"types": "relational",
+			"mode": "singleInstance",
+			"backup_dir": "/mount/data-disk/arcgisdatastore/backups",
+			"relational": {
+				"backup_type": "fs",
+				"backup_location": "/mount/data-disk/arcgisdatastore/backups/relational",
+				"pitr": "disable",
+				"enablessl": true
+			}
+		}
+	},
+	"run_list": [
+		"recipe[arcgis-enterprise::system]",
+		"recipe[arcgis-enterprise::hosts]",
+		"recipe[arcgis-enterprise::datastore]"
+	]
+}
